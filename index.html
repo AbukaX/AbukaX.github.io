@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dubble Trouble — игра в переозвучку видео с друзьями</title>
+  <meta name="description" content="Переозвучивайте видео компанией от 1 до 10 человек и соревнуйтесь в «Повтори звук» с 3D-персонажами. Windows, вход по коду без VPN, друзья играют бесплатно.">
+  <meta name="theme-color" content="#17181a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2317181a'/%3E%3Crect x='8' y='16' width='48' height='32' rx='5' fill='%23efe6d2'/%3E%3Crect x='8' y='16' width='48' height='6' fill='%23e8573f'/%3E%3Ccircle cx='22' cy='35' r='6' fill='%2317181a'/%3E%3Ccircle cx='42' cy='35' r='6' fill='%2317181a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="vhs-top" aria-hidden="true"></div>
+
+  <header class="nav-wrap">
+    <nav class="container nav">
+      <a class="brand" href="#">
+        <span class="rec-dot" aria-hidden="true"></span>
+        <span>DUBBLE TROUBLE</span>
+        <small class="ver" data-version>0.9.2</small>
+      </a>
+      <div class="nav-links">
+        <a href="#modes">Режимы</a>
+        <a href="#fx">Эффекты и герои</a>
+        <a href="#features">Возможности</a>
+        <a href="#pricing">Тарифы</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="nav-cta">
+        <button class="btn ghost" data-action="download">Скачать</button>
+        <button class="btn primary" data-action="buy">Купить ключ</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="pill">
+            <span class="rec-dot" aria-hidden="true"></span>
+            <span>Windows · 1–10 игроков · Без VPN и серверов</span>
+          </div>
+          <h1>Переозвучиваем кино всей компанией, <em>как умеем</em></h1>
+          <p class="lead">
+            Загрузи любой ролик с диска или по ссылке, раздай реплики друзьям — и через пять минут
+            смотрите премьеру со своей озвучкой. А ещё есть 3D-шоу «Повтори звук» с оценкой голоса.
+          </p>
+          <div class="hero-actions">
+            <button class="btn primary big" data-action="download">
+              <span>Скачать бесплатно</span>
+              <small>Windows 10/11 · без установки</small>
+            </button>
+            <button class="btn amber big" data-action="buy">
+              <span>Полная версия</span>
+              <small data-price>490 ₽ · навсегда</small>
+            </button>
+          </div>
+          <div class="hero-facts">
+            <div><b>1 клик</b><span>портативный .exe</span></div>
+            <div><b>Код из 8 знаков</b><span>вход без VPN</span></div>
+            <div><b>Платит только хост</b><span>друзья заходят бесплатно</span></div>
+          </div>
+        </div>
+
+        <div class="hero-stage">
+          <div class="monitor">
+            <div class="monitor-bar">
+              <span class="dots"><i></i><i></i><i></i></span>
+              <span class="monitor-title" id="shot-label">Повтори звук · 3D-сцена и микрофон</span>
+              <span class="rec-badge">● REC</span>
+            </div>
+            <div class="monitor-screen">
+              <img id="shot-img" src="assets/screens/echo-stage.png" alt="Интерфейс игры Dubble Trouble">
+            </div>
+            <div class="monitor-tabs" id="shot-tabs" role="tablist" aria-label="Скриншоты игры">
+              <button class="on" role="tab" data-shot="echo-stage" data-title="Повтори звук · 3D-сцена и микрофон">3D-сцена</button>
+              <button role="tab" data-shot="echo-pick" data-title="Повтори звук · выбор из 20 персонажей">20 героев</button>
+              <button role="tab" data-shot="assign" data-title="По ролям · разметка реплик на таймлайне">Таймлайн</button>
+              <button role="tab" data-shot="menu" data-title="Главное меню · 3 режима и вход по коду">Меню</button>
+            </div>
+          </div>
+          <img class="hero-char c1" src="assets/chars/body-00.png" alt="" aria-hidden="true">
+          <img class="hero-char c2" src="assets/chars/body-19.png" alt="" aria-hidden="true">
+        </div>
+      </div>
+    </section>
+
+    <!-- MODES -->
+    <section id="modes" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">3 режима игры</span>
+          <h2>От хаотичной переозвучки до вокального баттла</h2>
+          <p>В каждом режиме можно играть как компанией до 10 друзей, так и в одиночку.</p>
+        </div>
+
+        <div class="tapes">
+          <article class="tape" style="--c: #e8573f">
+            <div class="tape-top">
+              <span class="tape-num">VHS-01</span>
+              <span class="tape-tag">1–10 игроков</span>
+            </div>
+            <div class="tape-body">
+              <h3>По ролям</h3>
+              <p>Создатель лобби выбирает ролик, расставляет реплики по цветным дорожкам игроков (или грузит субтитры SRT/VTT/ASS). Каждый втайне озвучивает свои отрезки, а в финале всё складывается в один общий фильм.</p>
+              <ul>
+                <li>3 секунды разгона перед каждой репликой</li>
+                <li>Таймер, режим «один шанс» и голосовые эффекты</li>
+                <li>Синхронная премьера и экспорт в MP4</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="tape" style="--c: #4f86e8">
+            <div class="tape-top">
+              <span class="tape-num">VHS-02</span>
+              <span class="tape-tag">1–10 игроков</span>
+            </div>
+            <div class="tape-body">
+              <h3>Каждый своё</h3>
+              <p>Никакой разметки — каждый игрок переозвучивает весь ролик целиком по-своему. Можно записывать частями и переписывать неудачные куски. Потом компания смотрит версии по очереди.</p>
+              <ul>
+                <li>Сплошная дорожка с автосохранением черновика</li>
+                <li>Умное приглушение оригинала только там, где говорят</li>
+                <li>Сохранение лучшей версии в MP4 одним нажатием</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="tape" style="--c: #3fa796">
+            <div class="tape-top">
+              <span class="tape-num">VHS-03</span>
+              <span class="tape-tag">3D-сцена</span>
+            </div>
+            <div class="tape-body">
+              <h3>Повтори звук</h3>
+              <p>Выбираете 3D-персонажей, слушаете звук, одновременно повторяете его по дорожке — а потом персонажи по очереди выходят к микрофону и получают от 0 до 100 баллов за ритм, высоту и тембр.</p>
+              <ul>
+                <li>Три стадии от коротких звуков к длинным и 3D-пьедестал</li>
+                <li>Паки любого размера: файлы, папки, ZIP или стартовый набор</li>
+                <li>Переслушивание лучших выступлений в финале</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FX & CHARACTERS -->
+    <section id="fx" class="section alt">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">Голос и сцена</span>
+          <h2>7 голосовых эффектов и 20 3D-персонажей</h2>
+          <p>Обработка голоса работает одинаково на прослушивании и в итоговом MP4 — до сэмпла.</p>
+        </div>
+
+        <div class="fx-grid" id="fx-grid"></div>
+
+        <div class="chars-wrap">
+          <div class="chars-head">
+            <h3>Персонажи «Повтори звук»</h3>
+            <span class="dim">20 уникальных 3D-моделей с анимацией речи, ходьбы и эмоций</span>
+          </div>
+          <div class="chars-rail" id="chars-rail" aria-label="Галерея персонажей"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">Без возни и настроек</span>
+          <h2>Собрались, скинули код — и уже смеётесь</h2>
+        </div>
+
+        <div class="feat-grid">
+          <div class="feat">
+            <div class="feat-k">01</div>
+            <h3>Вход по коду без VPN</h3>
+            <p>Лобби живёт прямо на ПК создателя. Игра сама пробует домашнюю сеть, прямое WebRTC-соединение через интернет и запасной вход через мессенджер — Hamachi и свои серверы не нужны.</p>
+          </div>
+          <div class="feat">
+            <div class="feat-k">02</div>
+            <h3>Видео прямо по ссылке</h3>
+            <p>Вставь ссылку с YouTube, VK Видео или Rutube — ролик сам скачается в лучшем качестве и мгновенно раздастся друзьям лёгкой копией, пока вы настраиваете раунд.</p>
+          </div>
+          <div class="feat">
+            <div class="feat-k">03</div>
+            <h3>Премьера кадр в кадр</h3>
+            <p>На просмотре видео идёт у всех одновременно, а управляет создатель. Итоговый ролик собирается из исходника в максимальном качестве или в лёгком 720p для отправки в чат.</p>
+          </div>
+          <div class="feat">
+            <div class="feat-k">04</div>
+            <h3>Умная работа с микрофоном</h3>
+            <p>Шумоподавление, порог громкости, кнопка Push-to-Talk (клавиатура или боковые кнопки мыши) и автокалибровка задержки по щелчкам, чтобы голос точно попадал в губы.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" class="section alt">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">Честные условия</span>
+          <h2>Играй бесплатно — открой всё, когда захочешь</h2>
+          <p>Никаких подписок и ежемесячных списаний. Ключ нужен только создателю лобби — друзья подключаются к тебе полностью бесплатно.</p>
+        </div>
+
+        <div class="pricing">
+          <article class="plan">
+            <div class="plan-head">
+              <span class="plan-badge">Для старта и гостей</span>
+              <h3>Бесплатная версия</h3>
+              <div class="price">0 ₽</div>
+              <p class="dim">Скачай и запускай сразу, регистрация не нужна.</p>
+            </div>
+            <ul class="plan-list">
+              <li class="yes">Вход в любое лобби друзей без ограничений</li>
+              <li class="yes">Создание своего лобби во всех 3 режимах</li>
+              <li class="yes">Синхронный просмотр и сохранение в MP4</li>
+              <li class="mid">Видео до 2 минут</li>
+              <li class="mid">3 эффекта голоса: Громила, Бурундук, Робот</li>
+              <li class="mid">Стартовый набор (15 звуков) в «Повтори звук»</li>
+            </ul>
+            <button class="btn big fullw" data-action="download">Скачать бесплатно</button>
+          </article>
+
+          <article class="plan pro">
+            <div class="plan-stripes" aria-hidden="true"></div>
+            <div class="plan-head">
+              <span class="plan-badge">Полный доступ навсегда</span>
+              <h3>Полная версия</h3>
+              <div class="price" data-price-num>490 ₽</div>
+              <p class="ink-dim">Разовая покупка ключа активации. Без подписок.</p>
+            </div>
+            <ul class="plan-list">
+              <li class="yes"><b>Видео любой длительности</b> — с диска или по ссылке</li>
+              <li class="yes"><b>Все 7 эффектов голоса</b> (+ Видик 90-х, Телефон, Мегафон, Пещера)</li>
+              <li class="yes"><b>Свои паки звуков</b> в «Повтори звук» — файлы, папки и ZIP любого размера</li>
+              <li class="yes"><b>Друзья играют бесплатно</b> — ключ нужен только создателю лобби</li>
+              <li class="yes"><b>До 2 компьютеров на ключ</b> и работа без интернета после активации</li>
+              <li class="yes">Мгновенная разблокировка прямо внутри открытого лобби</li>
+            </ul>
+            <button class="btn dark big fullw" data-action="buy">Купить ключ</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <div class="container faq-wrap">
+        <div class="sec-head">
+          <span class="eyebrow">Вопросы и ответы</span>
+          <h2>Всё, что важно знать перед запуском</h2>
+        </div>
+
+        <div class="faq">
+          <details open>
+            <summary>Нужно ли друзьям тоже покупать ключ?</summary>
+            <p>Нет. Ключ проверяется только у создателя лобби. Все друзья скачивают бесплатную версию, вводят твой код из 8 символов и пользуются всеми возможностями твоего лобби — включая длинные ролики, все 7 эффектов и твои паки звуков.</p>
+          </details>
+          <details>
+            <summary>Как активировать ключ после покупки?</summary>
+            <p>Открой Dubble Trouble, нажми кнопку «Полная версия» в правом верхнем углу меню (или кликни по любому закрытому эффекту в лобби) и вставь ключ вида <code>DBLT-XXXX-…</code>. Ограничения снимутся мгновенно, перезапускать игру не нужно.</p>
+          </details>
+          <details>
+            <summary>Что если я переустановлю Windows или сменю ПК?</summary>
+            <p>Один ключ работает сразу на 2 компьютерах. Если старым ПК не пользоваться 45 дней, его слот освобождается автоматически. А если нужно перенести ключ быстрее — просто напиши в поддержку, мы сбросим привязку.</p>
+          </details>
+          <details>
+            <summary>Почему Windows SmartScreen показывает предупреждение при первом запуске?</summary>
+            <p>Программа распространяется как независимый портативный <code>.exe</code> без дорогостоящего сертификата подписи кода, поэтому Windows при первом запуске может показать «Защита компьютера». Нажми «Подробнее» → «Выполнить в любом случае».</p>
+          </details>
+          <details>
+            <summary>Какие системные требования?</summary>
+            <p>Windows 10 или Windows 11 (64-bit), микрофон (лучше в наушниках, чтобы звук видео не попадал в запись) и обычное интернет-соединение. Установка не требуется — просто распакуй и запусти.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container foot-row">
+      <div class="foot-brand">
+        <b>DUBBLE TROUBLE</b>
+        <span class="dim">Версия <span data-version>0.9.2</span> · Windows</span>
+      </div>
+      <div class="foot-links">
+        <a href="#modes">Режимы</a>
+        <a href="#pricing">Тарифы</a>
+        <a href="#faq">FAQ</a>
+        <a id="support-link" href="#" hidden>Поддержка</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Модалка для скачивания / покупки (когда ссылки ещё не прописаны в config.js) -->
+  <dialog id="modal" class="modal">
+    <div class="modal-head">
+      <h3 id="modal-title"></h3>
+      <button class="modal-x" id="modal-close" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
