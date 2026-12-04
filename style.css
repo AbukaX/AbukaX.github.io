@@ -272,13 +272,50 @@ code { background: var(--raise); padding: 2px 6px; border-radius: 4px; font-size
 .faq details[open] summary::after { content: "−"; }
 .faq details p { margin-top: 12px; color: var(--dim); font-size: 14.5px; }
 
+/* --- DELIVERY --- */
+.delivery {
+  margin-top: 28px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 22px 24px;
+  display: grid; gap: 16px;
+}
+.delivery h3 { font-size: 20px; }
+.delivery-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.delivery-steps b { display: block; font-size: 15px; color: var(--amber); margin-bottom: 4px; }
+.delivery-steps span { font-size: 13.5px; color: var(--dim); }
+
 /* --- FOOTER --- */
 .footer { border-top: 1px solid var(--line); padding: 28px 0; background: #131416; }
+.foot-col { display: grid; gap: 14px; }
 .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
 .foot-brand { display: flex; align-items: baseline; gap: 12px; }
 .foot-brand b { font-family: var(--head); font-size: 18px; letter-spacing: .04em; }
-.foot-links { display: flex; gap: 18px; color: var(--dim); font-size: 14px; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 18px; color: var(--dim); font-size: 14px; }
 .foot-links a:hover { color: var(--text); }
+.foot-legal {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px;
+  padding-top: 14px; border-top: 1px solid #24262b; font-size: 13px;
+}
+.foot-legal a, .inline-link { color: var(--amber); text-decoration: underline; }
+
+/* --- LEGAL PAGE (offer.html) --- */
+.doc { padding: 48px 0 80px; }
+.doc-card {
+  max-width: 820px; margin: 0 auto;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+  padding: 34px 36px; display: grid; gap: 18px;
+}
+.doc-card h1 { font-size: clamp(28px, 4vw, 38px); line-height: 1.1; }
+.doc-card h2 { font-size: 21px; color: var(--amber); margin-top: 8px; }
+.doc-card p, .doc-card li { color: var(--dim); font-size: 14.5px; }
+.doc-card b { color: var(--text); }
+.doc-card ul { padding-left: 20px; display: grid; gap: 6px; }
+.req-box {
+  background: var(--deck); border: 1px solid var(--line); border-left: 4px solid var(--amber);
+  border-radius: 6px; padding: 16px 18px; display: grid; gap: 6px;
+}
 
 /* --- MODAL --- */
 .modal {
@@ -293,14 +330,30 @@ code { background: var(--raise); padding: 2px 6px; border-radius: 4px; font-size
 .modal-x:hover { background: var(--raise); color: var(--text); }
 .modal-body { display: grid; gap: 14px; font-size: 14.5px; color: var(--dim); }
 .modal-body b { color: var(--text); }
+.modal-body .small { font-size: 13px; color: var(--dim); }
+.mfield { display: grid; gap: 6px; }
+.mfield span { font-size: 13px; color: var(--dim); }
+.mfield input {
+  width: 100%; padding: 10px 12px; border-radius: 6px;
+  background: var(--deck); border: 1px solid var(--line); color: var(--text); font: inherit;
+}
+.mfield input:focus { outline: 2px solid var(--amber); border-color: transparent; }
+.merr { background: rgba(229, 56, 59, .18); border-left: 3px solid var(--rec); color: #ffb3b4; padding: 9px 12px; border-radius: 4px; font-size: 13.5px; }
+.keybox {
+  background: var(--deck); border: 1px solid var(--amber); border-radius: 8px;
+  padding: 14px; text-align: center;
+}
+.keybox code { background: none; padding: 0; font-size: 16px; font-weight: 700; color: var(--paper); letter-spacing: .04em; word-break: break-all; user-select: all; }
+.small-link { justify-self: center; font-size: 13px; color: var(--amber); text-decoration: underline; }
 
 /* --- RESPONSIVE --- */
 @media (max-width: 960px) {
-  .hero-grid, .tapes, .pricing { grid-template-columns: 1fr; }
+  .hero-grid, .tapes, .pricing, .delivery-steps { grid-template-columns: 1fr; }
   .hero { padding: 40px 0 64px; }
   .hero-char { display: none; }
   .nav-links { display: none; }
   .nav-links + .nav-cta { margin-left: auto; }
+  .doc-card { padding: 24px 20px; }
 }
 @media (max-width: 640px) {
   .feat-grid { grid-template-columns: 1fr; }

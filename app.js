@@ -58,7 +58,7 @@ CHARS.forEach((name, i) => {
   rail.append(tile);
 });
 
-// Модалка для кнопок «Скачать» и «Купить ключ»
+// Модалка для кнопок «Скачать», «Купить ключ» и показа выданного ключа
 const modal = document.getElementById('modal');
 const modalTitle = document.getElementById('modal-title');
 const modalBody = document.getElementById('modal-body');
@@ -71,12 +71,68 @@ function openModal(title, html) {
   modal.showModal();
 }
 
+function showKeyModal(key) {
+  openModal('Ключ готов!', `
+    <p>Спасибо за покупку! Вот твой ключ активации полной версии <b>Dubble Trouble</b>:</p>
+    <div class="keybox"><code id="issued-key">${key}</code></div>
+    <button class="btn primary big fullw" id="copy-key">Скопировать ключ</button>
+    <p class="small">Сохрани этот ключ. В игре нажми <b>«Полная версия»</b> в правом верхнем углу и вставь ключ — все ограничения снимутся сразу.</p>
+  `);
+  const copyBtn = document.getElementById('copy-key');
+  copyBtn.onclick = async () => {
+    try { await navigator.clipboard.writeText(key); copyBtn.textContent = 'Скопировано ✓'; } catch { copyBtn.textContent = 'Выдели и скопируй вручную'; }
+  };
+}
+
+function openBuyModal() {
+  const savedKey = localStorage.getItem('dubble_last_key') || '';
+  const sup = SITE.supportUrl ? `<a class="small-link" href="${SITE.supportUrl}" target="_blank" rel="noopener">${SITE.supportLabel}</a>` : '';
+  openModal('Полная версия Dubble Trouble', `
+    <p>Стоимость: <b>${SITE.price}</b> — разовая покупка навсегда, до 2 ПК. Друзья заходят в твоё лобби бесплатно.</p>
+    <label class="mfield">
+      <span>Почта (для чека, необязательно)</span>
+      <input id="buy-email" type="email" placeholder="you@example.com" autocomplete="email">
+    </label>
+    <div id="buy-err" class="merr" hidden></div>
+    <button class="btn primary big fullw" id="buy-go">Оплатить ${SITE.price}</button>
+    <p class="small">После оплаты ты вернёшься на эту страницу и сразу получишь ключ вида <code>DBLT-XXXX-…</code>. Нажимая «Оплатить», ты соглашаешься с <a class="inline-link" href="offer.html" target="_blank">публичной офертой</a>.</p>
+    ${savedKey ? `<button class="btn ghost fullw" id="show-saved">Показать мой ранее купленный ключ</button>` : ''}
+    ${sup}
+  `);
+  if (savedKey) document.getElementById('show-saved').onclick = () => showKeyModal(savedKey);
+  const btn = document.getElementById('buy-go');
+  const err = document.getElementById('buy-err');
+  const emailIn = document.getElementById('buy-email');
+  const go = async () => {
+    err.hidden = true;
+    btn.disabled = true;
+    btn.textContent = 'Переходим к оплате…';
+    try {
+      const r = await fetch(`${SITE.apiUrl}?op=buy`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: emailIn.value.trim() }),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok || !j.url) throw new Error(j.error || 'Не удалось создать платёж.');
+      window.location.href = j.url;
+    } catch (e) {
+      err.textContent = e.message || 'Нет связи с сервером оплаты.';
+      err.hidden = false;
+      btn.disabled = false;
+      btn.textContent = `Оплатить ${SITE.price}`;
+    }
+  };
+  btn.onclick = go;
+  emailIn.onkeydown = (e) => { if (e.key === 'Enter') go(); };
+}
+
 for (const btn of document.querySelectorAll('[data-action=download]')) {
   btn.addEventListener('click', () => {
     if (SITE.downloadUrl) { window.open(SITE.downloadUrl, '_blank', 'noopener'); return; }
     openModal('Скачать Dubble Trouble', `
       <p><b>DubbleTrouble-${SITE.version}.exe</b> (${SITE.fileSize}) — портативная версия для Windows 10/11, установка не нужна.</p>
-      <p>Чтобы заработала прямая загрузка, укажи ссылку на файл в <code>site/config.js</code> (поле <code>downloadUrl</code> — например, GitHub Releases, Яндекс Диск или бакет Object Storage).</p>
+      <p>Чтобы заработала прямая загрузка, укажи ссылку на файл в <code>site/config.js</code> (поле <code>downloadUrl</code> — например, GitHub Releases).</p>
     `);
   });
 }
@@ -84,11 +140,35 @@ for (const btn of document.querySelectorAll('[data-action=download]')) {
 for (const btn of document.querySelectorAll('[data-action=buy]')) {
   btn.addEventListener('click', () => {
     if (SITE.buyUrl) { window.open(SITE.buyUrl, '_blank', 'noopener'); return; }
-    const sup = SITE.supportUrl ? `<a class="btn primary fullw" href="${SITE.supportUrl}" target="_blank" rel="noopener">${SITE.supportLabel}</a>` : '';
-    openModal('Купить полную версию', `
-      <p>Стоимость ключа: <b>${SITE.price}</b> (разовая покупка навсегда, до 2 ПК, друзья заходят в твоё лобби бесплатно).</p>
-      <p>После оплаты ты получишь ключ вида <code>DBLT-XXXX-…</code> — просто вставь его в игре по кнопке <b>«Полная версия»</b>.</p>
-      ${sup || '<p>Чтобы привязать оплату, укажи ссылку на платёжку или Telegram-бота в <code>site/config.js</code> (поле <code>buyUrl</code>).</p>'}
-    `);
+    if (SITE.apiUrl) { openBuyModal(); return; }
+    openModal('Купить полную версию', `<p>Оплата скоро подключится.</p>`);
   });
 }
+
+// Возврат из ЮKassa: проверяем заказ и показываем выданный ключ
+async function checkReturnedOrder() {
+  const sp = new URLSearchParams(window.location.search);
+  const id = sp.get('order'), t = sp.get('t');
+  if (!id || !t || !SITE.apiUrl) return;
+  openModal('Проверяем оплату…', `<p>Секунду — уточняем статус платежа в ЮKassa и готовим твой ключ.</p>`);
+  for (let i = 0; i < 8; i++) {
+    try {
+      const r = await fetch(`${SITE.apiUrl}?op=order&id=${encodeURIComponent(id)}&t=${encodeURIComponent(t)}`);
+      const j = await r.json().catch(() => ({}));
+      if (j.ok && j.status === 'paid' && j.key) {
+        localStorage.setItem('dubble_last_key', j.key);
+        history.replaceState(null, '', window.location.pathname);
+        return showKeyModal(j.key);
+      }
+      if (j.ok && j.status === 'canceled') {
+        history.replaceState(null, '', window.location.pathname);
+        return openModal('Оплата отменена', `<p>Платёж не прошёл или был отменён. Деньги не списаны.</p><button class="btn primary fullw" id="retry-buy">Попробовать снова</button>`);
+      }
+      if (!r.ok && r.status === 404) return openModal('Заказ не найден', `<p>Ссылка устарела или повреждена.</p>`);
+    } catch { /* повторим через пару секунд */ }
+    await new Promise((res) => setTimeout(res, 2000));
+  }
+  openModal('Оплата ещё обрабатывается', `<p>Банк ещё подтверждает платёж. Подожди немного и обнови эту страницу — ключ появится сразу после подтверждения.</p><button class="btn primary fullw" onclick="location.reload()">Проверить снова</button>`);
+}
+modalBody.addEventListener('click', (e) => { if (e.target.id === 'retry-buy') openBuyModal(); });
+checkReturnedOrder();
