@@ -88,7 +88,7 @@ function openBuyModal() {
   const savedKey = localStorage.getItem('dubble_last_key') || '';
   const sup = SITE.supportUrl ? `<a class="small-link" href="${SITE.supportUrl}" target="_blank" rel="noopener">${SITE.supportLabel}</a>` : '';
   openModal('Полная версия Dubble Trouble', `
-    <p>Стоимость: <b>${SITE.price}</b> — разовая покупка навсегда, до 2 ПК. Друзья заходят в твоё лобби бесплатно.</p>
+    <p>Стоимость: <b>${SITE.price}</b> — разовая покупка навсегда, на 1 ПК. Друзья заходят в твоё лобби бесплатно.</p>
     <label class="mfield">
       <span>Почта (для чека, необязательно)</span>
       <input id="buy-email" type="email" placeholder="you@example.com" autocomplete="email">
